@@ -1,10 +1,6 @@
 # 🛡️ WAIIT - AI 기반 스미싱 탐지 서비스
 
 <p align="center">
-  <img src="fe/public/waiit-logo.png" alt="WAIIT Logo" width="200" />
-</p>
-
-<p align="center">
   <strong>문자 사기, 피싱 문자, 보이스피싱을 AI로 실시간 분석하고 예방하세요.</strong>
 </p>
 
