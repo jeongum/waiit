@@ -1,0 +1,23 @@
+services:
+  mysql:
+    container_name: "mysql"
+    image: mysql:8.0
+    ports:
+      - 3306:3306
+    volumes:
+      - ./mysql/conf.d:/etc/mysql/conf.d
+    environment:
+      MYSQL_DATABASE: noun
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+      MYSQL_USER: noun
+      MYSQL_PASSWORD: noun
+      MYSQL_ROOT_PASSWORD: noun
+    restart: always
+  redis:
+    image: redis:alpine
+    container_name: redis_boot
+    command: redis-server --port 6379
+    hostname: redis
+    ports:
+      - 6379:6379

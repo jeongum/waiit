@@ -1,0 +1,5 @@
+package com.doteloper.noun.springconfig.security
+
+@Target(AnnotationTarget.VALUE_PARAMETER)
+@Retention(AnnotationRetention.RUNTIME)
+annotation class LoginMember

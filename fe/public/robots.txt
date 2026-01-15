@@ -1,0 +1,9 @@
+# WAIIT Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://waiit.kr/sitemap.xml
+
+# Crawl-delay (optional)
+Crawl-delay: 1

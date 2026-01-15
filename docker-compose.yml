@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  determiner:
+    build:
+      context: ./determiner
+      dockerfile: Dockerfile
+    container_name: determiner_app
+    environment:
+      - PORT=5000
+      - FLASK_ENV=production
+      - ES_HOST=http://elasticsearch:9200
+      - REDIS_HOST=redis
+      - MYSQL_HOST=mysql
+    ports:
+      - "5000:5000"
+    depends_on:
+      - elasticsearch
+      - redis
+      - mysql
+
+  noun:
+    build:
+      context: ./noun
+      dockerfile: Dockerfile
+    container_name: noun_app
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/noun
+      - SPRING_REDIS_HOST=redis
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+      - redis
+
+  fe:
+    build:
+      context: ./fe
+      dockerfile: Dockerfile
+    container_name: fe_app
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - determiner
+      - noun
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: noun
+      MYSQL_USER: noun
+      MYSQL_PASSWORD: noun
+      MYSQL_ROOT_PASSWORD: noun
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    container_name: elasticsearch
+    environment:
+      discovery.type: single-node
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+
+volumes:
+  mysql_data:
+  esdata:
